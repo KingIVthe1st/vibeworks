@@ -1,74 +1,47 @@
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource/plus-jakarta-sans/400.css'
-import '@fontsource/plus-jakarta-sans/600.css'
-import '@fontsource/ibm-plex-mono/400.css'
-import './styles/tokens.css'
-import './styles/base.css'
-import { initScroll } from './scroll/scroll'
-import { initReveals } from './scroll/reveals'
-import { initLoader } from './ui/loader'
+import { get, icon, reduced } from './flagship/ui'
+import './flagship/hero'
+import './flagship/atomicity'
+import './flagship/blueprint'
+import './flagship/sandbox'
 
-document.documentElement.classList.add('js')
-
-const navToggle = document.querySelector<HTMLButtonElement>('#navToggle')
-const navLinks = document.querySelector<HTMLElement>('#navLinks')
-
-if (navToggle && navLinks) {
-  navToggle.hidden = false
-  navToggle.addEventListener('click', () => {
-    const expanded = navToggle.getAttribute('aria-expanded') === 'true'
-    navToggle.setAttribute('aria-expanded', String(!expanded))
-  })
-
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => navToggle.setAttribute('aria-expanded', 'false'))
-  })
+const menu = get('#menu')
+const nav = get('#nav')
+function setMenu(open: boolean) {
+  nav.classList.toggle('open', open)
+  menu.setAttribute('aria-expanded', String(open))
+  menu.innerHTML = icon(open ? 'close' : 'menu')
 }
-
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
-const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-let currentProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll()))
-const progressListeners = new Set<(progress: number) => void>()
-
-if (!reducedMotion) {
-  initScroll((progress) => {
-    currentProgress = progress
-    progressListeners.forEach((listener) => listener(progress))
-  })
-  initReveals()
-
-  const loadScene = () => {
-    void import('./scene/init').then(({ initScene }) => initScene({
-      getProgress: () => currentProgress,
-      subscribe(listener) {
-        progressListeners.add(listener)
-        return () => progressListeners.delete(listener)
-      },
-    })).catch(() => undefined)
+menu.onclick = () => setMenu(!nav.classList.contains('open'))
+document.addEventListener('click', (event) => {
+  if (nav.classList.contains('open') && !event.composedPath().includes(menu)) setMenu(false)
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false)
+    menu.focus()
   }
-  requestAnimationFrame(() => {
-    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(loadScene, { timeout: 700 })
-    else setTimeout(loadScene, 1)
-  })
+})
+const progress = get('#progress')
+const engine = get('.engine')
+function scrollMotion() {
+  progress.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`
+  if (scrollY < 1400 && !reduced.matches)
+    engine.style.setProperty('--drift', Math.min(13, scrollY * 0.029) + 'px')
 }
+addEventListener('scroll', scrollMotion, { passive: true })
+scrollMotion()
 
-void initLoader({ reducedMotion })
-
-// Deep links (/#support etc., incl. legacy-stub redirects): the loader + Lenis
-// init can stomp the browser's native hash jump, so re-apply it once layout
-// and fonts have settled. Lenis needs its own scrollTo or it lerps back.
-if (location.hash) {
-  const jumpToHash = () => {
-    const target = document.querySelector<HTMLElement>(location.hash)
-    if (!target) return
-    const top = target.getBoundingClientRect().top + window.scrollY
-    const lenis = (window as unknown as { __lenis?: { scrollTo(t: number, o?: object): void } }).__lenis
-    if (lenis) lenis.scrollTo(top, { immediate: true })
-    else window.scrollTo(0, top)
-  }
-  void document.fonts.ready.then(() => {
-    requestAnimationFrame(jumpToHash)
-    // Once more after late media/scene settle shifts layout.
-    setTimeout(jumpToHash, 900)
-  })
+// Keep existing bookmarks and redirects from the static landing pages working.
+const aliases: Record<string, string> = {
+  studio: 'founders',
+  platforms: 'atomicity',
+  agents: 'rules',
+  design: 'solutions',
+  support: 'start',
 }
+function followAlias() {
+  const target = aliases[location.hash.slice(1)]
+  if (target) document.getElementById(target)?.scrollIntoView({ behavior: 'instant' })
+}
+addEventListener('hashchange', followAlias)
+void document.fonts.ready.then(followAlias)
