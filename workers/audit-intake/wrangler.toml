@@ -1,0 +1,15 @@
+name = "vibeworks-audit-intake"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Exact path only: no wildcard, so nothing else on the zone reaches this Worker.
+routes = [
+  { pattern = "vibeworksstudio.ai/api/audit", zone_name = "vibeworksstudio.ai" },
+  { pattern = "www.vibeworksstudio.ai/api/audit", zone_name = "vibeworksstudio.ai" },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vibeworks-audit"
+database_id = "58d949f6-de34-4c96-ad7a-755e0bc066a9"
