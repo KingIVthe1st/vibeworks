@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free AI Operator Audit · VibeWorks AI Studio</title>
+    <meta
+      name="description"
+      content="Tell us where your week goes. Get a 60-second personalized video showing the first job AI should take off your plate, then a 30-minute fit call. Free."
+    />
+    <link rel="canonical" href="https://vibeworksstudio.ai/audit/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VibeWorks AI Studio" />
+    <meta property="og:url" content="https://vibeworksstudio.ai/audit/" />
+    <meta property="og:title" content="The AI Operator Audit. Free, personal, 60 seconds." />
+    <meta
+      property="og:description"
+      content="Tell us where your week goes. Get a 60-second personalized video showing the first job AI should take off your plate, then a 30-minute fit call. Free."
+    />
+    <meta property="og:image" content="https://vibeworksstudio.ai/og-image.png?v=707a100e" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The AI Operator Audit. Free, personal, 60 seconds." />
+    <meta
+      name="twitter:description"
+      content="Tell us where your week goes. Get a 60-second personalized video showing the first job AI should take off your plate, then a 30-minute fit call. Free."
+    />
+    <meta name="twitter:image" content="https://vibeworksstudio.ai/og-image.png?v=707a100e" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/images/icon-192.png?v=2" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/images/icon-192.png?v=2" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-latin.woff2" />
+    <link rel="stylesheet" href="/src/styles/flagship.css" />
+    <link rel="stylesheet" href="/src/styles/audit-page.css" />
+  </head>
+  <body id="top" class="audit">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" /></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M2 10l20-8-8 20-3-9zM11 13 22 2" /></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4" /></symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24">
+          <path d="M2 13 5 4h14l3 9v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zM2 13h6l1.6 3h4.8l1.6-3h6" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q-1 4-7 1Q5 16 3 7q-1-4 2-4z" />
+        </symbol>
+        <symbol id="i-branch" viewBox="0 0 24 24">
+          <path d="M3 3h6v6H3zM15 3h6v6h-6zM9 16h6v6H9zM6 9v3h12V9M12 12v4" />
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20v-7m5 7V7m5 13V10m5 10V3" /></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+          <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21c0-9 16-9 16 0M17 4q6 4 0 8M19 15q3 1 3 6" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="M12 2 3.7 5v6q.5 7 8.3 11 7.8-4 8.3-11V5ZM8.5 11.4l2.5 2.5 4.7-5" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></symbol>
+      </defs>
+    </svg>
+    <div id="progress"></div>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="VibeWorks home"
+          ><svg viewBox="0 0 54 36" aria-hidden="true">
+            <path d="M0 2h10l8 21 8-21h10L23 35H13zm28 33L41 2h11L39 35z" /></svg
+          >VibeWorks</a
+        >
+        <a class="btn black" data-calendly href="https://calendly.com/ndburton/30min" target="_blank" rel="noopener"
+          >Book a fit call <svg class="ic" aria-hidden="true"><use href="#i-go" /></svg
+        ></a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================ 01 HERO ============================ -->
+      <section class="hero au-hero" aria-labelledby="au-h1">
+        <div class="wrap au-hgrid">
+          <div class="au-intro">
+            <div class="eyebrow"><i class="slashes"></i><b>01</b> · AI Operator Audit</div>
+            <h1 id="au-h1">Find the first job AI should take off your plate<span>.</span></h1>
+            <p class="lead">
+              Answer six short questions about your business. Ivanlee sends you a personal 60-second video
+              showing where an AI operator fits first. Then a 30-minute call to see if we should work together.
+            </p>
+            <div class="actions">
+              <a class="btn hot" href="#intake"
+                >Start my free audit <svg class="ic" aria-hidden="true"><use href="#i-down" /></svg></a
+              ><a class="txt" data-calendly href="https://calendly.com/ndburton/30min" target="_blank" rel="noopener"
+                >Or book the fit call now <svg class="ic" aria-hidden="true"><use href="#i-go" /></svg
+              ></a>
+            </div>
+            <p class="micro au-meta">
+              <span>Free</span><i aria-hidden="true">·</i><span>2-minute intake</span><i aria-hidden="true">·</i
+              ><span>60-second video</span><i aria-hidden="true">·</i><span>30-minute call</span>
+            </p>
+          </div>
+
+          <div class="au-preview" aria-hidden="true">
+            <div class="row au-preview-top">
+              <span class="micro"><i class="led"></i>AI Operator Audit</span><span class="micro au-free">Free</span>
+            </div>
+            <div class="au-screen">
+              <div class="au-screen-grid"></div>
+              <span class="au-play"><svg class="ic"><use href="#i-play" /></svg></span>
+              <div class="au-screen-foot">
+                <span class="micro">Made for your business</span><span class="micro">0:60</span>
+              </div>
+              <div class="au-screen-bar"><i></i></div>
+            </div>
+            <ol class="au-track">
+              <li>
+                <svg class="ic"><use href="#i-inbox" /></svg><span>Intake</span><small>2 minutes</small>
+              </li>
+              <li class="is-mid">
+                <svg class="ic"><use href="#i-play" /></svg><span>Your video</span><small>60 seconds</small>
+              </li>
+              <li>
+                <svg class="ic"><use href="#i-calendar" /></svg><span>Fit call</span><small>30 minutes</small>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 02 HOW IT WORKS ============================ -->
+      <section id="how" class="pad au-how" aria-labelledby="au-how-h">
+        <div class="wrap">
+          <div class="eyebrow"><i class="slashes"></i><b>02</b> · How it works</div>
+          <h2 id="au-how-h">Three steps. No cost. No pitch deck<span>.</span></h2>
+          <div class="steps">
+            <article>
+              <div class="micro">01 <svg class="ic" aria-hidden="true"><use href="#i-inbox" /></svg></div>
+              <h3>You tell us where the week goes.</h3>
+              <p>Six questions. About two minutes. No passwords, no access to your tools.</p>
+            </article>
+            <article>
+              <div class="micro">02 <svg class="ic" aria-hidden="true"><use href="#i-play" /></svg></div>
+              <h3>You get a 60-second video made for your business.</h3>
+              <p>
+                Built only from your answers and your public website. One clear first move, in plain English.
+                Delivered within three business days.
+              </p>
+              <p class="au-fine">
+                The video is recorded with Ivanlee's labeled AI clone (voice and likeness). He reviews and sends
+                every one himself. Operations only: we don't give finance, legal, tax, or health advice.
+              </p>
+            </article>
+            <article>
+              <div class="micro">03 <svg class="ic" aria-hidden="true"><use href="#i-calendar" /></svg></div>
+              <h3>We talk for 30 minutes.</h3>
+              <p>
+                A fit call with Natasha Burton, our CEO. If we can help, you'll hear how and what it costs. If we
+                can't, you'll hear that too.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 03 WHO THIS IS FOR ============================ -->
+      <section class="dark pad au-who" aria-labelledby="au-who-h">
+        <div class="wrap">
+          <div class="eyebrow"><i class="slashes"></i><b>03</b> · Who this is for</div>
+          <div class="au-who-grid">
+            <h2 id="au-who-h">For the founder who is still the bottleneck<span>.</span></h2>
+            <div class="au-who-copy">
+              <p>
+                You run a service business doing $100k a month or more. The work is good. The problem is that
+                too much of it still routes through you: the follow-ups, the approvals, the Friday report, the
+                phone after hours.
+              </p>
+              <p>
+                If that's you, the audit is built for you. If you're earlier than that, send it anyway. We'll
+                tell you honestly whether now is the time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 04 THE LADDER ============================ -->
+      <section id="ladder" class="pad au-ladder" aria-labelledby="au-ladder-h">
+        <div class="wrap">
+          <div class="eyebrow"><i class="slashes"></i><b>04</b> · Where this goes</div>
+          <h2 id="au-ladder-h">One path. Every step priced before you take it<span>.</span></h2>
+          <ol class="au-rungs">
+            <li class="is-here">
+              <div class="micro"><span>Step 1</span><em>You start here</em></div>
+              <h3>AI Operator Audit</h3>
+              <p>Short intake → 60-second personalized video → 30-minute fit call</p>
+              <div class="au-price"><strong>Free</strong></div>
+            </li>
+            <li>
+              <div class="micro"><span>Step 2</span></div>
+              <h3>30-day consultation</h3>
+              <p>
+                Natasha and her team study how your business runs, then hand you a written 90-day AI Operating
+                Plan: the top three builds, each with cost, timeline, and payback math. Ivanlee, our CTO, signs off
+                on what can be built
+              </p>
+              <div class="au-price">
+                <strong>$6,000</strong><small>The full fee counts toward any build signed within 60 days of the plan review</small>
+              </div>
+            </li>
+            <li>
+              <div class="micro"><span>Step 3</span></div>
+              <h3>Custom build</h3>
+              <p>
+                The builds from your plan: a custom AI CRM, an AI chief of staff, autonomous ops and intake, or an
+                AI content factory
+              </p>
+              <div class="au-price"><strong>Scoped in your plan</strong></div>
+            </li>
+            <li>
+              <div class="micro"><span>Step 4</span></div>
+              <h3>Your AI department, retained</h3>
+              <p>We design it, run it, and keep it working. Somebody should be running your AI. We are that somebody</p>
+              <div class="au-price"><strong>One monthly number</strong><small>Month to month</small></div>
+            </li>
+          </ol>
+          <div class="au-ladder-foot">
+            <p>You can stop at any step. The plan is yours whether or not you build with us.</p>
+            <div class="au-links">
+              <a class="txt" href="/consult/">See the 30-day consultation <svg class="ic" aria-hidden="true"><use href="#i-go" /></svg></a
+              ><a class="txt" href="/department/">See the retained department <svg class="ic" aria-hidden="true"><use href="#i-go" /></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 05 PROOF ============================ -->
+      <section id="proof" class="dark pad au-proof" aria-labelledby="au-proof-h">
+        <div class="wrap">
+          <div class="eyebrow"><i class="slashes"></i><b>05</b> · Proof you can test before you talk to us</div>
+          <h2 id="au-proof-h">Don't take our word for it. Call it<span>.</span></h2>
+          <div class="au-proof-grid">
+            <article class="au-card au-card-wide">
+              <div class="micro"><svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg>Two live demo lines</div>
+              <h3>Both say they are an AI in the first sentence.</h3>
+              <ul class="au-lines">
+                <li>
+                  <span>First Call Desk, an after-hours desk for restoration contractors</span
+                  ><a href="tel:+18325012590">832-501-2590 <svg class="ic" aria-hidden="true"><use href="#i-go" /></svg></a>
+                </li>
+                <li>
+                  <span>Tour Desk, a front desk for child care centers</span
+                  ><a href="tel:+13466837141">346-683-7141 <svg class="ic" aria-hidden="true"><use href="#i-go" /></svg></a>
+                </li>
+              </ul>
+            </article>
+            <article class="au-card">
+              <div class="micro"><svg class="ic" aria-hidden="true"><use href="#i-shield" /></svg>A working simulation</div>
+              <p>
+                Follow a request from intake to sign-off on our <a href="/#command">home page</a>, and set where the AI
+                has to stop and ask you.
+              </p>
+            </article>
+            <article class="au-card">
+              <div class="micro"><svg class="ic" aria-hidden="true"><use href="#i-chart" /></svg>A plan with every line priced</div>
+              <p>
+                See a sample ranked plan on the <a href="/consult/">consultation page</a>. Figures there are
+                illustrative and labeled that way.
+              </p>
+            </article>
+            <article class="au-card au-card-wide au-people">
+              <div class="micro"><svg class="ic" aria-hidden="true"><use href="#i-users" /></svg>Named people</div>
+              <div class="au-faces" aria-hidden="true">
+                <span class="portrait natasha"><img loading="lazy" alt="" src="/images/natasha.webp" /></span
+                ><span class="portrait ivanlee"><img loading="lazy" alt="" src="/images/ivan.webp" /></span>
+              </div>
+              <p>
+                Natasha Burton, CEO, member of the Forbes Business Council, fifteen years building companies in six
+                industries. Ivanlee Jackson, co-founder and CTO, who runs his own companies with a live AI chief of
+                staff and shows the work every week.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 06 INTAKE ============================ -->
+      <section id="intake" class="pad au-intake" aria-labelledby="au-intake-h">
+        <div class="wrap au-intake-grid">
+          <div class="au-intake-copy">
+            <div class="eyebrow"><i class="slashes"></i><b>06</b> · Start</div>
+            <h2 id="au-intake-h">Start your audit<span>.</span></h2>
+            <p class="au-intake-sub">Two minutes. We read every one.</p>
+            <ul class="au-checks">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>No passwords, no access to your tools.</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>Delivered within three business days.</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-check" /></svg>A fit call with Natasha Burton, our CEO.</li>
+            </ul>
+          </div>
+
+          <div class="au-panel" id="au-panel">
+            <form id="intake-form" class="au-form" novalidate>
+              <div class="row au-panel-top">
+                <span class="micro"><i class="led"></i>Your audit request</span
+                ><span class="micro au-test" data-test-chip hidden>Test mode</span>
+              </div>
+
+              <input type="hidden" name="utm_source" />
+              <input type="hidden" name="utm_medium" />
+              <input type="hidden" name="utm_campaign" />
+              <input type="hidden" name="utm_content" />
+              <input type="hidden" name="utm_term" />
+              <input type="hidden" name="landing_ts" />
+
+              <div class="au-hp" aria-hidden="true">
+                <label for="f-company_site">Company site</label>
+                <input id="f-company_site" type="text" name="company_site" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="au-pair">
+                <div class="au-field" data-field="first_name">
+                  <label for="f-first_name">First name</label>
+                  <input id="f-first_name" name="first_name" type="text" maxlength="40" autocomplete="given-name" required aria-describedby="e-first_name" />
+                  <p class="au-err" id="e-first_name"></p>
+                </div>
+                <div class="au-field" data-field="email">
+                  <label for="f-email">Work email</label>
+                  <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required aria-describedby="e-email" />
+                  <p class="au-err" id="e-email"></p>
+                </div>
+              </div>
+
+              <div class="au-field" data-field="website">
+                <label for="f-website">Company website</label>
+                <input id="f-website" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder="acme.com" required aria-describedby="e-website" />
+                <p class="au-err" id="e-website"></p>
+              </div>
+
+              <div class="au-field" data-field="company_type">
+                <label for="f-company_type">What kind of business is it?</label>
+                <div class="au-select">
+                  <select id="f-company_type" name="company_type" required aria-describedby="e-company_type">
+                    <option value="" disabled selected>Choose one</option>
+                    <option value="agency">Agency</option>
+                    <option value="professional-services">Professional services firm</option>
+                    <option value="home-services">Home services or contractor</option>
+                    <option value="consulting">Consulting or coaching</option>
+                    <option value="child-care">Child care</option>
+                    <option value="other-service">Other service business</option>
+                    <option value="not-service">Not a service business</option>
+                  </select>
+                  <svg class="ic" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </div>
+                <p class="au-err" id="e-company_type"></p>
+              </div>
+
+              <fieldset class="au-field" data-field="revenue_band" aria-describedby="e-revenue_band">
+                <legend>Monthly revenue</legend>
+                <div class="au-pills au-pills-5">
+                  <label><input type="radio" name="revenue_band" value="&lt;50k" required /><span>Under $50k</span></label>
+                  <label><input type="radio" name="revenue_band" value="50-100k" /><span>$50k–$100k</span></label>
+                  <label><input type="radio" name="revenue_band" value="100-250k" /><span>$100k–$250k</span></label>
+                  <label><input type="radio" name="revenue_band" value="250k-1m" /><span>$250k–$1M</span></label>
+                  <label><input type="radio" name="revenue_band" value="1m+" /><span>$1M+</span></label>
+                </div>
+                <p class="au-err" id="e-revenue_band"></p>
+              </fieldset>
+
+              <fieldset class="au-field" data-field="team_size" aria-describedby="e-team_size">
+                <legend>Team size</legend>
+                <div class="au-pills au-pills-4">
+                  <label><input type="radio" name="team_size" value="solo" required /><span>Solo</span></label>
+                  <label><input type="radio" name="team_size" value="2-10" /><span>2–10</span></label>
+                  <label><input type="radio" name="team_size" value="11-50" /><span>11–50</span></label>
+                  <label><input type="radio" name="team_size" value="51+" /><span>51+</span></label>
+                </div>
+                <p class="au-err" id="e-team_size"></p>
+              </fieldset>
+
+              <div class="au-field" data-field="bottlenecks">
+                <label for="f-bottlenecks">What are the three things that eat your week?</label>
+                <textarea
+                  id="f-bottlenecks"
+                  name="bottlenecks"
+                  rows="4"
+                  maxlength="600"
+                  required
+                  aria-describedby="e-bottlenecks c-bottlenecks"
+                  placeholder="Example: chasing estimates, answering after-hours calls, building the Friday report by hand"
+                ></textarea>
+                <div class="au-under">
+                  <p class="au-err" id="e-bottlenecks"></p>
+                  <span class="au-count" id="c-bottlenecks">0 / 600</span>
+                </div>
+              </div>
+
+              <div class="au-field" data-field="heard_from">
+                <label for="f-heard_from">Where did you hear about this?</label>
+                <div class="au-select">
+                  <select id="f-heard_from" name="heard_from" required aria-describedby="e-heard_from">
+                    <option value="" disabled selected>Choose one</option>
+                    <option value="yt-video">YouTube video</option>
+                    <option value="yt-short">YouTube Short</option>
+                    <option value="ig-feed">Instagram Reel or post</option>
+                    <option value="ig-story">Instagram Story</option>
+                    <option value="li-personal">LinkedIn: Ivanlee's profile</option>
+                    <option value="li-company">LinkedIn: VibeWorks AI Studio page</option>
+                    <option value="x">X</option>
+                    <option value="fb">Facebook: The Breakdown with Ivanlee</option>
+                    <option value="ivandfero-show">The animated show (@ivandfero)</option>
+                    <option value="audit-video">A personal audit video Ivanlee sent me</option>
+                    <option value="demo-line">I called a demo line</option>
+                    <option value="referral">A friend or colleague sent me</option>
+                    <option value="search">Google or another search</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <svg class="ic" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </div>
+                <p class="au-err" id="e-heard_from"></p>
+              </div>
+
+              <div class="au-field" data-field="heard_from_other" hidden>
+                <label for="f-heard_from_other">Tell us where</label>
+                <input id="f-heard_from_other" name="heard_from_other" type="text" maxlength="80" aria-describedby="e-heard_from_other" />
+                <p class="au-err" id="e-heard_from_other"></p>
+              </div>
+
+              <div class="au-field au-consent" data-field="consent">
+                <label for="f-consent">
+                  <input id="f-consent" name="consent" type="checkbox" value="yes" required aria-describedby="e-consent" /><i aria-hidden="true"
+                    ><svg class="ic"><use href="#i-check" /></svg></i
+                  ><span>I agree to be contacted about my audit, including a personalized video made from these answers and my public website.</span>
+                </label>
+                <p class="au-err" id="e-consent"></p>
+              </div>
+
+              <button class="btn black au-submit" type="submit">
+                <span data-submit-label>Send my audit request</span> <svg class="ic" aria-hidden="true"><use href="#i-send" /></svg>
+              </button>
+              <p class="au-status" id="au-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="au-done" id="intake-done" tabindex="-1" hidden>
+              <div class="row au-panel-top">
+                <span class="micro"><i class="led"></i>Request received</span
+                ><span class="micro au-test" data-test-chip hidden>Test mode · not stored</span>
+              </div>
+              <span class="au-done-mark" aria-hidden="true"><svg class="ic"><use href="#i-check" /></svg></span>
+              <h2>Got it. Your audit is in the queue<span>.</span></h2>
+              <p>Your 60-second video will reach you by email within three business days.</p>
+              <p class="au-done-ask">Want to talk sooner? Pick a time now.</p>
+              <a class="btn hot au-book" id="au-book" href="https://calendly.com/ndburton/30min" target="_blank" rel="noopener"
+                >Book the 30-minute fit call <svg class="ic" aria-hidden="true"><use href="#i-go" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ FAQ ============================ -->
+      <section class="pad au-faq-sec" aria-labelledby="au-faq-h">
+        <div class="wrap au-faq-grid">
+          <div>
+            <div class="eyebrow"><i class="slashes"></i>Questions</div>
+            <h2 id="au-faq-h">FAQ<span>.</span></h2>
+          </div>
+          <div class="au-faq" data-faq>
+            <details>
+              <summary>Is it really free?<svg class="ic" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>Yes. The audit and the fit call cost nothing. The first paid step is the $6,000 consultation, and only if you choose it.</p>
+            </details>
+            <details>
+              <summary>Is the video a real person?<svg class="ic" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>It is Ivanlee's AI clone, labeled as one, saying only what he approved. He reviews and sends each video himself.</p>
+            </details>
+            <details>
+              <summary>What do you look at?<svg class="ic" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>Your six answers and your public website. Nothing else. We never ask for passwords.</p>
+            </details>
+            <details>
+              <summary>Who is on the call?<svg class="ic" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>Natasha Burton, our CEO.</p>
+            </details>
+            <details>
+              <summary>What if I'm not a fit?<svg class="ic" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>We'll say so, and tell you what we'd do in your position.</p>
+            </details>
+            <details>
+              <summary>Do I have to build with VibeWorks?<svg class="ic" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+              <p>No. If you buy the plan, it's yours, with a vendor shortlist.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="dark">
+      <div class="wrap more">
+        <a href="/">Studio home</a><a href="/consult/">Consulting</a><a href="/department/">AI department</a
+        ><a href="/tour-desk/">Tour Desk</a><a href="/first-call-desk/">First Call Desk</a
+        ><a href="/support.html">Support</a>
+      </div>
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="VibeWorks home"
+          ><svg viewBox="0 0 54 36" aria-hidden="true">
+            <path d="M0 2h10l8 21 8-21h10L23 35H13zm28 33L41 2h11L39 35z" /></svg
+          >VibeWorks</a
+        ><span class="au-mail"
+          >Questions first?
+          <a href="mailto:info@vibeworksstudio.ai"
+            >info@vibeworksstudio.ai <svg class="ic" aria-hidden="true"><use href="#i-go" /></svg></a></span
+        ><span class="micro">© 2026 VibeWorks AI Studio</span
+        ><a href="#top">Back to top <svg class="ic" aria-hidden="true"><use href="#i-up" /></svg></a>
+      </div>
+    </footer>
+    <script type="module" src="/src/audit-page.ts"></script>
+  </body>
+</html>

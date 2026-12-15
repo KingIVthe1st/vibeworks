@@ -13,6 +13,7 @@ export default defineConfig({
         tourdesk: resolve(__dirname, 'tour-desk/index.html'),
         firstcalldesk: resolve(__dirname, 'first-call-desk/index.html'),
         consult: resolve(__dirname, 'consult/index.html'),
+        audit: resolve(__dirname, 'audit/index.html'),
       },
     },
   },
