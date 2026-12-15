@@ -12,4 +12,4 @@ routes = [
 [[d1_databases]]
 binding = "DB"
 database_name = "vibeworks-audit"
-database_id = "00000000-0000-0000-0000-000000000000" # placeholder: replace with the real D1 id
+database_id = "58d949f6-de34-4c96-ad7a-755e0bc066a9"
