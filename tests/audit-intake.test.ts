@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { FORM_FIELDS, GOOGLE_FORM, type GoogleFormConfig } from '../src/audit/config'
+import { FORM_FIELDS } from '../src/audit/config'
 import {
   buildCalendlyUrl,
-  buildGoogleFormBody,
   buildRecord,
-  isFormConfigured,
   isoWithOffset,
   normalizeWebsite,
   readUtms,
@@ -124,7 +122,7 @@ describe('validation', () => {
   })
 })
 
-describe('record and Google Form body', () => {
+describe('intake record', () => {
   const utms = readUtms('?utm_source=ig&utm_medium=bio&utm_campaign=bio-2026w51&utm_content=bio-2026w51')
   const record = buildRecord(valid, utms, '2026-12-16T12:04:11-05:00')
 
@@ -134,22 +132,6 @@ describe('record and Google Form body', () => {
     expect(record.website).toBe('https://acme.com')
     expect(record.heard_from_other).toBe('')
     expect(record.consent).toBe('yes')
-  })
-
-  it('maps every field to its entry ID', () => {
-    const config: GoogleFormConfig = {
-      action: 'https://docs.google.com/forms/d/e/1FAIpQLSdTest/formResponse',
-      entries: Object.fromEntries(FORM_FIELDS.map((field, i) => [field, `entry.${1000 + i}`])) as GoogleFormConfig['entries'],
-    }
-    expect(isFormConfigured(config)).toBe(true)
-    const body = buildGoogleFormBody(config, record)
-    expect(body.get('entry.1000')).toBe('ig')
-    expect(body.get('entry.1006')).toBe('Dana')
-    expect(Array.from(body.keys())).toHaveLength(FORM_FIELDS.length)
-  })
-
-  it('treats a partly filled config as test mode', () => {
-    expect(isFormConfigured({ ...GOOGLE_FORM, action: 'https://docs.google.com/forms/d/e/abc/formResponse' })).toBe(false)
   })
 })
 
@@ -173,5 +155,67 @@ describe('Calendly hand-off', () => {
 
   it('is a bare link with no attribution', () => {
     expect(buildCalendlyUrl('https://calendly.com/ndburton/30min', readUtms(''))).toBe('https://calendly.com/ndburton/30min')
+  })
+})
+
+describe('audit Worker', () => {
+  const origin = 'https://vibeworksstudio.ai'
+  const payload = {
+    ...buildRecord(valid, readUtms('?utm_source=ig'), '2026-12-16T12:04:11-05:00'),
+    referrer: 'https://example.org/page',
+    company_site: '',
+  }
+
+  async function send(body: unknown, source = origin, method = 'POST') {
+    const { default: worker } = await import('../workers/audit-intake/src/index')
+    const writes: string[][] = []
+    const DB = {
+      prepare: () => ({
+        bind: (...values: string[]) => ({
+          async run() {
+            writes.push(values)
+            return { success: true }
+          },
+        }),
+      }),
+    }
+    const response = await worker.fetch(new Request(origin + '/api/audit', {
+      method,
+      headers: { Origin: source, 'Content-Type': 'application/json' },
+      body: method === 'POST' ? JSON.stringify(body) : undefined,
+    }), { DB })
+    return { response, writes }
+  }
+
+  it('acknowledges an inserted lead', async () => {
+    const { response, writes } = await send(payload)
+    expect(response.status).toBe(201)
+    expect(await response.json()).toMatchObject({ id: expect.any(String) })
+    expect(writes).toHaveLength(1)
+    expect(writes[0]).toContain(payload.email)
+  })
+
+  it('allows a preflight without writing', async () => {
+    const { response, writes } = await send(null, origin, 'OPTIONS')
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe(origin)
+    expect(writes).toHaveLength(0)
+  })
+
+  it.each(['https://example.org', 'http://localhost:5173'])('denies %s on production', async source => {
+    const { response, writes } = await send(payload, source)
+    expect(response.status).toBe(403)
+    expect(response.headers.has('Access-Control-Allow-Origin')).toBe(false)
+    expect(writes).toHaveLength(0)
+  })
+
+  it.each([{ consent: 'no' }, { email: 'bad' }, { first_name: 42 }, { team_size: '' },
+    { landing_ts: 'invalid' }, { bottlenecks: 'x'.repeat(17000) }])('rejects invalid input %#', async patch => {
+    const { response, writes } = await send({ ...payload, ...patch })
+    expect(response.status).toBeGreaterThanOrEqual(400)
+    expect(writes).toHaveLength(0)
+  })
+
+  it('drops honeypot submissions', async () => {
+    expect((await send({ ...payload, company_site: 'filled' })).writes).toHaveLength(0)
   })
 })

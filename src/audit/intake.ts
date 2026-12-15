@@ -1,7 +1,4 @@
-/* Pure helpers for the /audit/ intake: UTM capture, validation, the Google
-   Form body and the Calendly hand-off. No DOM here, so it is all testable. */
-
-import { FORM_FIELDS, type FormField, type GoogleFormConfig } from './config'
+import type { FormField } from './config'
 
 export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
 export type UtmKey = (typeof UTM_KEYS)[number]
@@ -163,21 +160,6 @@ export function buildRecord(input: IntakeInput, utms: Utms, landingTs: string): 
     heard_from_other: input.heard_from === 'other' ? input.heard_from_other.trim() : '',
     consent: input.consent ? 'yes' : '',
   }
-}
-
-/** True only when the action URL and every entry ID are filled in. */
-export function isFormConfigured(config: GoogleFormConfig): boolean {
-  return (
-    /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(config.action) &&
-    FORM_FIELDS.every((field) => /^entry\.\d+$/.test(config.entries[field]))
-  )
-}
-
-/** The urlencoded body Google Forms accepts on formResponse. */
-export function buildGoogleFormBody(config: GoogleFormConfig, record: IntakeRecord): URLSearchParams {
-  const body = new URLSearchParams()
-  for (const field of FORM_FIELDS) body.append(config.entries[field], record[field])
-  return body
 }
 
 /**

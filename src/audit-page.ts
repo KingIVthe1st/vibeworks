@@ -1,9 +1,7 @@
-import { CALENDLY_URL, GOOGLE_FORM } from './audit/config'
+import { CALENDLY_URL } from './audit/config'
 import {
   buildCalendlyUrl,
-  buildGoogleFormBody,
   buildRecord,
-  isFormConfigured,
   isoWithOffset,
   LIMITS,
   resolveUtms,
@@ -63,12 +61,8 @@ const form = document.getElementById('intake-form') as HTMLFormElement | null
 const done = document.getElementById('intake-done')
 const status = document.getElementById('au-status')
 const book = document.getElementById('au-book') as HTMLAnchorElement | null
-const configured = isFormConfigured(GOOGLE_FORM)
-
-if (!configured) {
-  document.querySelectorAll<HTMLElement>('[data-test-chip]').forEach((chip) => (chip.hidden = false))
-  console.info('[audit] Test mode: GOOGLE_FORM in src/audit/config.ts is not filled in. Submissions are logged, not stored.')
-}
+const endpoint = import.meta.env.VITE_AUDIT_ENDPOINT ||
+  (import.meta.env.DEV ? 'http://127.0.0.1:8797/api/audit' : '/api/audit')
 
 if (form && done && status && book) {
   const field = <T extends HTMLElement = HTMLInputElement>(name: string) =>
@@ -164,6 +158,7 @@ if (form && done && status && book) {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
+    if (submit.disabled) return
     attempted = true
     status.textContent = ''
     status.classList.remove('is-error')
@@ -186,24 +181,16 @@ if (form && done && status && book) {
 
     const record = buildRecord(input, utms, landingTs)
 
-    if (!configured) {
-      console.info('[audit] Test mode submission (not stored):', record)
-      showDone(input)
-      return
-    }
-
     submit.setAttribute('aria-busy', 'true')
     submit.disabled = true
     submitLabel.textContent = 'Sending…'
     try {
-      /* Google Forms doesn't send CORS headers, so the response is opaque.
-         A resolved fetch means the request reached Google. */
-      await fetch(GOOGLE_FORM.action, {
+      const response = await fetch(endpoint, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: buildGoogleFormBody(GOOGLE_FORM, record),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...record, company_site: '', referrer: document.referrer.split(/[?#]/)[0] }),
       })
+      if (response.status !== 201 || !(await response.json()).id) throw new Error('Intake failed')
       showDone(input)
     } catch {
       status.classList.add('is-error')
